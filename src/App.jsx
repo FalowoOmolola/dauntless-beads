@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
+import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -36,4 +36,4 @@ function Storefront() {
   </Routes><Footer/>{cartOpen && <aside className="cart-panel"><button className="cart-close" onClick={() => setCartOpen(false)} aria-label="Close bag">×</button><span className="eyebrow">YOUR LITTLE TREASURES</span><h2>Your bag <em>({cart})</em></h2>{cart ? <><p>{cart} beautiful {cart === 1 ? 'find' : 'finds'} in your bag.</p><Link className="button button-light" to="/catalogue" onClick={() => setCartOpen(false)}>Keep exploring ↗</Link></> : <><p>It's waiting for a little something special.</p><Link className="button button-outline" to="/catalogue" onClick={() => setCartOpen(false)}>Find your bag ↗</Link></>}</aside>}</>
 }
 
-export default function App() { return <BrowserRouter><Storefront/></BrowserRouter> }
+export default Storefront
