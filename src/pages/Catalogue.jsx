@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { useOutletContext } from 'react-router-dom'
 import { products, imageUrl } from '../data/products'
 
-export default function Catalogue({ addToCart }) {
+export default function Catalogue() {
+  const { addToCart } = useOutletContext()
   const [filter, setFilter] = useState('All bags')
   const filters = ['All bags', 'Mini bags', 'Evening bags']
   const visible = products.filter(item => filter === 'All bags' || (filter === 'Mini bags' ? /mini/i.test(item.type) : /evening|crystal/i.test(item.type)))

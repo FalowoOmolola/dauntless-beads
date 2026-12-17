@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useOutletContext } from 'react-router-dom'
 import { products, imageUrl } from '../data/products'
 
 const categories = [
@@ -8,7 +8,8 @@ const categories = [
   { title: 'Pearl collection', image: 'photo-1584917865442-de89df76afd3' },
 ]
 
-export default function Home({ addToCart }) {
+export default function Home() {
+  const { addToCart } = useOutletContext()
   return <>
     <section className="home-campaign">
       <div className="campaign-panels">
